@@ -96,7 +96,7 @@ void setup() {
   Wire.setClock(400000);
 
   
-  if (!LoRa.begin(868E6)) {
+  if (!LoRa.begin(433E6)) {
     while(1);
   }
   LoRa.setTxPower(20);
@@ -337,8 +337,7 @@ void writeBufferToSD() {
   dataString = "";
 
   for (int i = 0; i < bufferIndex; i++) {
-    dataString += gpsTime;
-    dataString += ",";
+    
     dataString += String(imuBuffer[i].timestamp);
     dataString += ",";
     dataString += String(imuBuffer[i].accelX, 3);
